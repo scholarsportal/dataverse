@@ -7050,6 +7050,11 @@ public class DatasetPage implements java.io.Serializable {
     }
     
     public String saveVersionNote() {
+        if (!canUpdateDataset()) {
+            // e.g. Private URL (general or anonymized preview) users can view the draft but not edit it
+            JsfHelper.addErrorMessage(BundleUtil.getStringFromBundle("dataset.message.versionNoteNoPermission"));
+            return "";
+        }
         this.editMode=EditMode.VERSIONNOTE;
         publishDialogVersionNote = workingVersion.getVersionNote();
         return save();

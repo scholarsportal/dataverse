@@ -139,7 +139,7 @@
             <ui:fragment rendered="#{versionNoteEnabled}">
                 <div><h:outputText value="#{versionTab.versionNote}" /></div>
             </ui:fragment>
-            <p:commandLink rendered="#{versionNoteEnabled and versionTab.draft and (workingVersion.id==versionTab.id)}"
+            <p:commandLink rendered="#{versionNoteEnabled and versionTab.draft and (workingVersion.id==versionTab.id) and DatasetPage.canUpdateDataset()}"
                            oncomplete="PF('editVersionNoteDialog').show();"
                            value="#{bundle['file.dataFilesTab.versions.versionNote.btn']}"></p:commandLink>
         </p:column><!-- end: versionNote column -->
