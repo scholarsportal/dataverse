@@ -2225,7 +2225,7 @@
                         </p:dataTable>
                     </p:dialog>
                     <p:dialog id="versionNoteId" styleClass="smallPopUp" header="#{bundle['dataset.versionNote.header']}" widgetVar="editVersionNoteDialog" modal="true">
-                        <p:fragment id="noteHelpPanel" rendered="#{versionNoteEnabled and DatasetPage.canUpdateDataset()}">
+                        <p:fragment id="noteHelpPanel" rendered="#{versionNoteEnabled}">
                             <p class="help-block">
                                 <h:outputFormat value="#{bundle['dataset.versionNote.tip']}" escape="false">
                                     <f:param value="#{systemConfig.guidesBaseUrl}"/>
